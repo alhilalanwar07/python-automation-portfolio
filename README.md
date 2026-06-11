@@ -8,17 +8,16 @@ Selamat datang di repositori kumpulan skrip dan tools otomatisasi berbasis Pytho
 
 Berikut adalah daftar sub-proyek/skrip yang ada di dalam repositori ini beserta kegunaan dan cara menjalankannya:
 
-### 1. 💬 WhatsApp Automation (`script-wa/`)
-* **File Utama:** `script-wa/wa_to_siswa.py`
+### 1. 💬 WhatsApp Automation
+* **File Utama:** `wa_to_siswa.py`
 * **Fungsi:** Mengirim pesan WhatsApp otomatis ke daftar kontak yang dibaca dari file Excel menggunakan skema URL WhatsApp Desktop dan kontrol keyboard otomatis (`pyautogui`).
-* **Kebutuhan Berkas:** Memerlukan berkas Excel bernama `data_kontak.xlsx` di dalam folder `script-wa` dengan struktur kolom:
+* **Kebutuhan Berkas:** Memerlukan berkas Excel bernama `data_kontak.xlsx` di root direktori dengan struktur kolom:
   | Nomor | Pesan |
   | :--- | :--- |
   | `08123456789` | `Halo, ini adalah pesan otomatis...` |
 * **Cara Menjalankan:**
   ```bash
-  cd script-wa
-  ..\.venv\Scripts\python.exe wa_to_siswa.py
+  .venv\Scripts\python.exe wa_to_siswa.py
   ```
 
 ---
