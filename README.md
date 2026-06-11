@@ -1,145 +1,59 @@
-# 🚀 Python Automation, Analytics & Media Tools
+# Python Automation & Scripts Portfolio
 
-Selamat datang di repositori kumpulan skrip dan tools otomatisasi berbasis Python. Repositori ini berisi berbagai modul untuk analisis data keuangan (saham), otomatisasi pengiriman pesan (WhatsApp), otomatisasi konten YouTube/media sosial, pengeditan dokumen (PDF/Excel), pengolahan database, serta tools pengeditan video otomatis (anti-copyright & segmentasi).
+Repositori ini berisi kumpulan skrip Python yang saya kembangkan untuk otomatisasi tugas, analisis data keuangan, pemrosesan media (video & PDF), serta utilitas database.
 
----
+## Daftar Project & Skrip
 
-## 📁 Struktur Proyek & Penjelasan Program
-
-Berikut adalah daftar sub-proyek/skrip yang ada di dalam repositori ini beserta kegunaan dan cara menjalankannya:
-
-### 1. 💬 WhatsApp Automation
-* **File Utama:** `wa_to_siswa.py`
-* **Fungsi:** Mengirim pesan WhatsApp otomatis ke daftar kontak yang dibaca dari file Excel menggunakan skema URL WhatsApp Desktop dan kontrol keyboard otomatis (`pyautogui`).
-* **Kebutuhan Berkas:** Memerlukan berkas Excel bernama `data_kontak.xlsx` di root direktori dengan struktur kolom:
-  | Nomor | Pesan |
-  | :--- | :--- |
-  | `08123456789` | `Halo, ini adalah pesan otomatis...` |
+### 1. WhatsApp Automation (`wa_to_siswa.py`)
+Mengirim pesan WhatsApp otomatis ke daftar kontak yang dibaca dari file Excel.
+* **Fitur:** Mengintegrasikan WhatsApp Desktop URI scheme dengan simulasi input keyboard (`pyautogui`).
+* **Kebutuhan File:** Berkas `data_kontak.xlsx` berisi kolom `Nomor` (format kode negara tanpa tanda `+`) dan `Pesan`.
 * **Cara Menjalankan:**
   ```bash
   .venv\Scripts\python.exe wa_to_siswa.py
   ```
 
----
+### 2. Analisis & Screener Saham (`analis_saham.py`, `analisa_kimi.py`)
+Modul analisis pasar modal Indonesia (IDX) dan global.
+* **`analis_saham.py`**: Mengambil data historis dari Yahoo Finance, menghitung indikator teknikal (RSI, MACD, Ichimoku, SuperTrend, OBV), menganalisis sentimen berita (NLP), dan memprediksi arah tren menggunakan Random Forest Classifier. Visualisasi interaktif diekspor ke format HTML.
+* **`analisa_kimi.py`**: Screener saham IDX menggabungkan kondisi teknikal (RSI oversold + lower Bollinger Band) dan analisis volume breakout (Bandarmologi).
 
-### 2. 🕌 Islamic Content Creator
-* **File Utama:** `islamic_content_creator.py` & `run_islamic_creator.py`
-* **Dokumentasi Detail:** [README_Islamic_Content_Creator.md](README_Islamic_Content_Creator.md)
-* **Fungsi:** Membantu pembuatan konsep konten islami untuk YouTube (Sholawat, Doa, Kajian, Ceramah, dll.) secara terstruktur. Menghasilkan ide judul viral, deskripsi teroptimasi SEO, ide thumbnail, jadwal upload harian, tag pencarian, dan menyimpannya ke folder `islamic_content_output/` dalam format JSON.
-* **Cara Menjalankan:**
-  ```bash
-  python run_islamic_creator.py
-  ```
+### 3. Pemrosesan Video & Otomatisasi Media (`simple_copyright_avoider.py`, `video_segmenter.py`, `zom_vid_optimized.py`)
+Skrip manipulasi video menggunakan library `moviepy`.
+* **`simple_copyright_avoider.py` & `zom_vid_optimized.py`**: Menerapkan transformasi video (cermin, penyesuaian kecepatan, zoom dinamis, noise, pergeseran warna) untuk memodifikasi metadata visual video asli.
+* **`video_segmenter.py`**: Memotong video berdurasi panjang menjadi segmen-segmen pendek (misal: 60 detik) secara otomatis untuk kebutuhan konten vertikal (Shorts/Reels).
 
----
+### 4. Perencanaan Konten YouTube (`youtube_empire_builder.py`, `youtube_money_machine.py`, `youtube_scaling_secrets.py`)
+Skrip simulasi untuk otomatisasi riset ide konten, optimasi metadata SEO YouTube, pemetaan kalender konten 30 hari, kalkulator proyeksi pendapatan, dan struktur otomatisasi tim.
 
-### 3. 📈 Stock Market Analyzers (Analisis & Screener Saham)
-* **File:** `analis_saham.py` & `analisa_kimi.py`
-* **Fungsi:**
-  * `analis_saham.py`: Mengunduh data saham historis (via `yfinance`), menghitung indikator teknikal tingkat lanjut (ATR, VIX, RSI, MACD, Ichimoku Cloud, SuperTrend, VWAP, OBV), memprediksi arah tren menggunakan Machine Learning (Random Forest), menganalisis sentimen berita (NLP), membuat visualisasi interaktif (Plotly), serta mengekspor laporan teks dan HTML interaktif.
-  * `analisa_kimi.py`: Melakukan screening saham IDX (Bursa Efek Indonesia) menggunakan perpaduan indikator teknikal (RSI oversold & batas bawah Bollinger Bands) dan analisis Bandarmologi (breakout volume 3x dari rata-rata 20 hari). Hasil screening diekspor ke file CSV.
-* **Cara Menjalankan:**
-  ```bash
-  python analis_saham.py
-  python analisa_kimi.py
-  ```
+### 5. Utilitas Dokumen & Database
+* **`edit_pdf.py`**: Mengubah atau menyensor teks tertentu pada file PDF menggunakan PyMuPDF (`fitz`) dengan mendeteksi koordinat teks dan menimpanya secara presisi.
+* **`ekstrak_excel.py`**: Melakukan analisis statistik cepat dan ekspor data dari file anggaran Excel.
+* **`excel_to_db.py`**: Membaca file CSV menggunakan `pandas` dan menyimpannya ke MySQL database lewat SQLAlchemy engine.
+* **`pisahkan_isi_file_to_multi_csv.py`**: Memisahkan satu dataset kode wilayah administratif Indonesia yang besar menjadi 4 tabel CSV terpisah (Provinsi, Kabupaten, Kecamatan, Kelurahan) berdasarkan pola kedalaman titik pada kode wilayah.
 
----
+## Instalasi
 
-### 4. 📹 Video Editors & Copyright Avoiders (Pengolahan Video)
-* **File:** `simple_copyright_avoider.py`, `video_segmenter.py`, `zom_vid.py`, & `zom_vid_optimized.py`
-* **Fungsi:**
-  * `simple_copyright_avoider.py`: Menerapkan 6 teknik pengeditan video (horizontal flip, perubahan kecepatan, crop 2%, penambahan watermark transparan, penyesuaian kecerahan/kontras) untuk meminimalkan deteksi otomatis hak cipta.
-  * `video_segmenter.py`: Membagi video berdurasi panjang (input default `vid.mkv`) menjadi klip/segmen berdurasi 60 detik secara berurutan dengan jeda interval 2 detik (sangat cocok untuk membuat klip Shorts/Reels).
-  * `zom_vid_optimized.py`: Melakukan pemrosesan video lanjutan dengan zoom dinamis siklis, modifikasi kecepatan, rotasi warna, penambahan noise halus, dan pencerminan segmen acak untuk membuat video bebas hak cipta secara otomatis.
-* **Cara Menjalankan:**
-  ```bash
-  python simple_copyright_avoider.py
-  python video_segmenter.py
-  python zom_vid_optimized.py
-  ```
-
----
-
-### 5. 🤖 YouTube Empire & Scaling Simulators
-* **File:** `youtube_empire_builder.py`, `youtube_money_machine.py`, & `youtube_scaling_secrets.py`
-* **Fungsi:** Program simulasi strategis berbasis class untuk merancang taktik pertumbuhan channel YouTube secara masif. Fitur meliputi pembuat rencana konten 30 hari otomatis, kalkulator estimasi pendapatan multi-niche, analisis psikologi warna dan ekspresi wajah thumbnail, roadmap pembentukan tim (editor, desainer), strategi global, hingga exit strategy.
-* **Cara Menjalankan:**
-  ```bash
-  python youtube_empire_builder.py
-  python youtube_money_machine.py
-  python youtube_scaling_secrets.py
-  ```
-
----
-
-### 6. 📄 PDF & Excel Utility Tools
-* **File:** `edit_pdf.py` & `ekstrak_excel.py`
-* **Fungsi:**
-  * `edit_pdf.py`: Menggunakan pustaka PyMuPDF (`fitz`) untuk memodifikasi teks tertentu pada file PDF (misalnya mencari teks harga `"IDR 3,553,804.80"`, menyensornya dengan kotak putih, lalu menuliskan teks baru di koordinat yang sama).
-  * `ekstrak_excel.py`: Membaca struktur berkas Excel (default target `Tamplate 2023.xlsx`), menganalisis tipe data setiap kolom pada tiap sheet, menghitung statistik data numerik, dan mengekspor pratinjau data pertama ke file CSV.
-* **Cara Menjalankan:**
-  ```bash
-  python edit_pdf.py
-  python ekstrak_excel.py
-  ```
-
----
-
-### 7. 🗄️ Database & CSV Helpers
-* **File:** `excel_to_db.py` & `pisahkan_isi_file_to_multi_csv.py`
-* **Fungsi:**
-  * `excel_to_db.py`: Mengunggah data dari file CSV langsung ke tabel database MySQL lokal menggunakan SQLAlchemy engine.
-  * `pisahkan_isi_file_to_multi_csv.py`: Memisahkan file data wilayah administratif Indonesia (`wilayah.csv`) menjadi 4 file CSV terpisah (provinsi, kabupaten, kecamatan, kelurahan) berdasarkan format jumlah tanda titik (`.`) pada kode wilayahnya.
-* **Cara Menjalankan:**
-  ```bash
-  python excel_to_db.py
-  python pisahkan_isi_file_to_multi_csv.py
-  ```
-
----
-
-## ⚙️ Persyaratan Sistem & Instalasi
-
-Untuk menjalankan semua skrip yang ada di repositori ini, pastikan Anda telah menginstal Python (disarankan versi 3.10 ke atas) dan semua pustaka dependensi yang dibutuhkan.
-
-### Langkah-langkah Persiapan:
-
-1. **Clone Repositori ini:**
+1. Clone repositori ini:
    ```bash
-   git clone <URL-REPOSITORY-ANDA>
-   cd <NAMA-FOLDER-REPOSITORY>
+   git clone https://github.com/alhilalanwar07/python-automation-portfolio.git
+   cd python-automation-portfolio
    ```
 
-2. **Buat dan Aktifkan Virtual Environment:**
-   * **Windows:**
-     ```powershell
-     python -m venv .venv
-     .venv\Scripts\activate
-     ```
-   * **Linux/macOS:**
-     ```bash
-     python -m venv .venv
-     source .venv/bin/activate
-     ```
+2. Buat dan aktifkan virtual environment:
+   ```bash
+   # Windows
+   python -m venv .venv
+   .venv\Scripts\activate
+   
+   # Linux/macOS
+   python -m venv .venv
+   source .venv/bin/activate
+   ```
 
-3. **Install Seluruh Dependensi:**
+3. Install semua dependensi yang diperlukan:
    ```bash
    pip install -r requirements.txt
    ```
 
----
-
-## 🚫 File yang Tidak Ikut Diunggah (.gitignore)
-Untuk menjaga kebersihan repositori dan keamanan data pribadi Anda, repositori ini telah dikonfigurasi untuk mengecualikan berkas-berkas berikut agar tidak terunggah ke GitHub:
-* Folder Virtual Environment (`.venv`, `venv_new/`, `env/`)
-* Cache Python (`__pycache__/`, `*.pyc`)
-* Berkas Media Besar (`*.mp4`, `*.mkv`, `*.avi`, `*.webm`, `*.mov`, `video_segments/`)
-* Berkas Data Pribadi (`*.xlsx`, `*.csv` hasil ekspor data)
-* Berkas PDF dan Laporan Hasil Eksekusi Program (seperti file `.html` atau `.txt` analisis saham)
-* Konsep hasil output otomatis (`islamic_content_output/`, `youtube_empire_results.json`)
-
----
-
-## ⚖️ Penafian (Disclaimer)
-Skrip di repositori ini ditujukan untuk tujuan pembelajaran, otomatisasi personal, dan analisis data mandiri. Penyalahgunaan skrip otomatisasi (seperti pengiriman spam WhatsApp atau pengunggahan video berhak cipta) sepenuhnya merupakan tanggung jawab pengguna masing-masing.
+*Catatan: Berkas data lokal (`*.xlsx`, `*.csv`), folder hasil pemrosesan video, file PDF keluaran, dan folder virtual environment diabaikan secara otomatis menggunakan `.gitignore` untuk menjaga keamanan dan ukuran repositori.*
